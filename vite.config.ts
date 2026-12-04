@@ -19,9 +19,6 @@ export default defineConfig({
     // first page only downloads what it renders.
   },
   server: {
-    hmr: {
-      clientPort: 443,
-    },
     fs: {
       strict: true,
       deny: ["**/.*"],
