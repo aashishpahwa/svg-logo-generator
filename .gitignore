@@ -1,0 +1,17 @@
+node_modules
+dist
+.DS_Store
+server/public
+vite.config.ts.*
+*.tar.gz.env
+*.tar.gz
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+models/*.pth
+nul
+.env
+svg-api/models/*.onnx
+svg-api/models/*.pt

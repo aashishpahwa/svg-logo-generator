@@ -1,0 +1,4 @@
+# Shell scripts run on the Linux server. Keep LF even when deploy.sh's
+# `git archive` runs on Windows with core.autocrlf=true, or bash fails
+# with "set: pipefail: invalid option name".
+*.sh text eol=lf

@@ -1,0 +1,26 @@
+# Optional extras. Install on top of requirements.txt to unlock:
+#   - engine=sam3        (SAM 3 object-wise tracing, SAM 2 fallback)
+#   - bg_method=ai       (BiRefNet / rembg background removal)
+#   - upscale=true       (ONNX super-resolution, needs a model file)
+#
+# Install torch FIRST, matched to your GPU, from pytorch.org.
+# RTX 50-series (Blackwell) needs the cu128 build or newer — cu121 fails
+# with "no kernel image is available":
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu128
+# start.bat runs this automatically when it detects an NVIDIA GPU.
+
+torch
+torchvision
+transformers>=4.39.0
+timm
+einops
+kornia
+huggingface_hub
+onnxruntime-gpu>=1.17.0   ; platform_system != "Darwin"
+rembg
+git+https://github.com/facebookresearch/sam2.git
+# SAM 3: weights (facebook/sam3) are gated on Hugging Face; set HF_TOKEN.
+# sam3 still imports pkg_resources, which setuptools 81 removed.
+setuptools<81
+pycocotools
+git+https://github.com/facebookresearch/sam3.git
